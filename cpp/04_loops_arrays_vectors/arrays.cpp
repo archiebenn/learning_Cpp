@@ -64,12 +64,30 @@ std::expected<double, std::string> get_number(std::istream &user_input){
 // pass array by referece as a const as this is reading array only, not changing the array (but still saves copying whole thing)
 void print_numbers(const std::array<double, 5u> &array){
 
-    std::cout << "ARRAY: ";
+    std::cout << "\nFull array: ";
 
-    for (const auto i:array){ // declares range-based for loop over all numbers in the array
+    for (const auto i:array){ // declares range-based for loop over all elements in the array
         std::cout << i << ", "; // , added for printing clarity
     }
     std::cout << '\n';
+
+}
+
+// function to get the largest number from an array  
+void max_number(const std::array<double, 5u> &array){
+
+    // starting point
+    double biggest = array[0];
+
+    for (const auto i:array){   // for each element in 'array'
+
+        if (i > biggest){
+            // update biggest
+            biggest = i;
+        }
+    }
+
+    std::cout << "\nThe biggest number in the array is: " << biggest << std::endl;
 
 }
 
@@ -113,5 +131,7 @@ int main(){
     // and now use the print_numbers() function
     print_numbers(numbers_array);
 
-    // CONTINUE PAGE 70
+    // and get biggest number printed
+    max_number(numbers_array);
+
 }
