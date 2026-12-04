@@ -3,6 +3,11 @@
 // therefore vectors are generally more flexible and good to start with over arrays overall  
 // you can change array's elements, but never its size. vector you can change both
 
+// here, insert and push_back are used to add elements to a vector, but differently
+// insert allows position and value to be added
+// while push_back to 'pushes the element to the back' so no position defined  
+// both commonly used. push_back is simpler but less powerful
+
 #include <iostream>
 #include <vector>
 
@@ -18,6 +23,7 @@ void vector_experiment(){
     std::cout << "\n";
 
     // pg. 72 - push_back() function to add an element to vector
+    // adds to END of vector only  
     numbers.push_back(-123);
     std::cout << "Vector after push_back: ";
 
